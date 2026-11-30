@@ -6,12 +6,13 @@ You pick a place. This page reads public mean sea-level pressure and the recent 
 
 ## What is live
 
-- This website, once it is hosted: pick a built-in place, type a place name, or enter coordinates such as `22.3, 114.2`. The glass updates from the public record in your browser.
+- The public website: https://watchtheglass.vercel.app/
+  Also: https://watchtheglass-eden-0d67.vercel.app/ (this alias may ask for Vercel authentication; use the first URL).
+- Pick a built-in place, type a place name, or enter coordinates such as `22.3, 114.2`. The glass updates from the public record in your browser.
 - A large reading of falling, rising, or steady, plus the public pressure in hectopascals and the change over recent hours.
 - A fail-closed path: if the record cannot be read, the glass stays empty and the page tells you so.
-- A short real-use demo video, when present, at `/demo.mp4`.
-
-The public site URL will be recorded here if a new Vercel project is actually deployed. It is not listed until that URL exists.
+- A short real-use demo video: https://watchtheglass.vercel.app/demo.mp4
+- The public repository: https://github.com/arults/watchtheglass (MIT, license visible on the repository).
 
 ## What is not live
 
