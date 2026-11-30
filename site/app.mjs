@@ -77,6 +77,12 @@ function setFill(pressure) {
   column.style.setProperty("--fill", unit == null ? "0" : String(unit));
 }
 
+function revealGlance() {
+  if (window.matchMedia("(min-width: 801px)").matches) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  instrument.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+}
+
 function setIdle() {
   instrument.dataset.state = "idle";
   instrument.dataset.tendency = "";
@@ -105,6 +111,7 @@ function setLive(name, reading) {
   whenEl.textContent = formatRecordTime(reading.latestTime, reading.timezone) || "";
   hintEl.textContent = "Public mean sea-level pressure. Not a forecast, and not advice.";
   setFill(reading.latest);
+  revealGlance();
 }
 
 function setPartial(name, reading) {
@@ -117,6 +124,7 @@ function setPartial(name, reading) {
   whenEl.textContent = formatRecordTime(reading.latestTime, reading.timezone) || "";
   hintEl.textContent = describeFailure("no_comparison_pressure");
   setFill(reading.latest);
+  revealGlance();
 }
 
 function setFailed(message, name = "") {
@@ -126,6 +134,7 @@ function setFailed(message, name = "") {
   tendencyEl.textContent = "Not read";
   hintEl.textContent = message;
   clearNumbers();
+  revealGlance();
 }
 
 async function readPlace({ name, latitude, longitude }) {

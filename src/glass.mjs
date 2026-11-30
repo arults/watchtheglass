@@ -319,6 +319,11 @@ const MONTHS = [
   "December",
 ];
 
+export function formatTimezone(timezone) {
+  if (typeof timezone !== "string" || timezone.trim() === "") return null;
+  return timezone.replaceAll("_", " ");
+}
+
 export function formatRecordTime(iso, timezone) {
   if (typeof iso !== "string" || iso.length === 0) return null;
   const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso);
@@ -327,7 +332,8 @@ export function formatRecordTime(iso, timezone) {
   if (!month) return iso;
   const day = String(Number(match[3]));
   const text = `Public record at ${match[4]}:${match[5]} on ${day} ${month} ${match[1]}`;
-  return timezone ? `${text}, ${timezone}` : text;
+  const zone = formatTimezone(timezone);
+  return zone ? `${text}, ${zone}` : text;
 }
 
 export const FAILURE_COPY = {

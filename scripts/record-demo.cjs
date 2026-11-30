@@ -90,6 +90,7 @@ async function main() {
 
   await page.getByRole("button", { name: "See what a failed read looks like" }).click();
   await waitForTendency(page, "Not read");
+  await page.evaluate(() => window.scrollTo(0, 0));
   await sleep(2500);
   await page.screenshot({
     path: path.join(shotDir, "visual-demo-watchtheglass-desktop-failed.png"),

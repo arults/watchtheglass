@@ -179,7 +179,15 @@ describe("rising, falling, and steady thresholds", () => {
     assert.equal(formatChange(0.2, 3), "Changed by 0.2 hPa in the last 3 hours");
     assert.equal(
       formatRecordTime("2026-11-30T08:00", "Asia/Hong_Kong"),
-      "Public record at 08:00 on 30 November 2026, Asia/Hong_Kong"
+      "Public record at 08:00 on 30 November 2026, Asia/Hong Kong"
+    );
+    assert.equal(
+      formatRecordTime("2026-11-30T08:00", "UTC"),
+      "Public record at 08:00 on 30 November 2026, UTC"
+    );
+    assert.equal(
+      formatRecordTime("2026-11-30T08:00"),
+      "Public record at 08:00 on 30 November 2026"
     );
   });
 });
@@ -479,5 +487,19 @@ describe("visual scale and built-in places", () => {
     assert.equal(hongKong.longitude, 114.2);
     assert.equal(PLACES.length >= 8, true);
     assert.equal(findPlace("not-a-place"), null);
+  });
+});
+
+describe("shipped site library", () => {
+  it("keeps site/lib files identical to src, so the hosted page runs the tested rule", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { dirname, join } = await import("node:path");
+    const { fileURLToPath } = await import("node:url");
+    const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+    for (const name of ["glass.mjs", "places.mjs"]) {
+      const source = readFileSync(join(root, "src", name), "utf8");
+      const shipped = readFileSync(join(root, "site", "lib", name), "utf8");
+      assert.equal(shipped, source, `${name} in site/lib drifted from src`);
+    }
   });
 });
