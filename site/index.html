@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Watch the Glass</title>
+    <meta
+      name="description"
+      content="See whether the glass is falling, in one glance. Public mean sea-level pressure, not a forecast."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#instrument">Skip to the glass</a>
+    <main>
+      <header>
+        <p class="mark">Watch the Glass</p>
+        <h1>See whether the glass is falling, in one glance.</h1>
+        <p class="lead">
+          This page reads public mean sea-level pressure for a place, measures the recent change, and shows only whether the glass is falling, rising, or steady.
+        </p>
+      </header>
+
+      <form id="place-form">
+        <fieldset>
+          <legend>Pick a place</legend>
+          <div class="places" id="places"></div>
+          <div class="row">
+            <label class="sr-only" for="place">Or type a place name or coordinates</label>
+            <input
+              id="place"
+              name="place"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="A place, or 22.3, 114.2"
+            />
+            <button type="submit">Read the glass</button>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="stage" aria-live="polite">
+        <figure class="instrument" id="instrument" data-state="idle" data-tendency="">
+          <div class="housing" aria-hidden="true">
+            <div class="plate">
+              <div class="tube-wrap">
+                <ol class="scale" id="scale"></ol>
+                <div class="tube">
+                  <div class="tube-shine"></div>
+                  <div class="column" id="column" style="--fill: 0">
+                    <div class="liquid"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="reading">
+            <p class="place" id="place-label"></p>
+            <p class="tendency" id="tendency">Pick a place</p>
+            <p class="pressure" id="pressure"></p>
+            <p class="change" id="change"></p>
+            <p class="when" id="when"></p>
+            <p class="hint" id="hint">Pick a place to read the public glass.</p>
+          </figcaption>
+        </figure>
+      </section>
+
+      <p class="actions">
+        <button type="button" class="quiet" id="failed-read">See what a failed read looks like</button>
+      </p>
+
+      <footer>
+        <p>
+          Public numbers come from the free Open-Meteo forecast record, read in your browser. If that record cannot be read, or a needed number is missing, this page says so and does not invent a number. It is not a forecast, and it is not advice. There is no login.
+        </p>
+        <p class="honest">
+          Kiro was not used to build this slice, and this repository has no .kiro folder. That is required for an official Kiroween 2026 entry, so this is not a filed submission.
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+node_modules
+tmp-record
+.env
+.env.local
+*.log
+.vercel
