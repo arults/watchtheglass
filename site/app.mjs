@@ -221,7 +221,10 @@ failedButton.addEventListener("click", async () => {
   setLoading("");
   const reading = await readUnreadableRecord();
   if (ticket !== inFlight) return;
-  setFailed(describeFailure(reading.ok ? "api_error" : reading.reason));
+  setFailed(
+    `${describeFailure(reading.ok ? "api_error" : reading.reason)} This was a deliberate test: the page asked a broken address on purpose, so no number is shown.`,
+    "Test of a broken read",
+  );
 });
 
 renderScale();

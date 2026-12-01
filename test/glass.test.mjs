@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { existsSync, readFileSync } from "node:fs";
 import {
   STEADY_THRESHOLD_HPA,
   PREFERRED_WINDOW_HOURS,
@@ -533,3 +534,27 @@ describe("shareable place query", () => {
   });
 });
 
+describe("shipped page guards", () => {
+  const root = new URL("../", import.meta.url);
+  const read = (path) => readFileSync(new URL(path, root), "utf8");
+
+  it("keeps the place form inside a narrow screen", () => {
+    const css = read("site/styles.css");
+    const fieldset = /fieldset\s*\{([^}]*)\}/.exec(css);
+    assert.ok(fieldset, "fieldset rule present");
+    assert.match(fieldset[1], /min-width:\s*0/);
+  });
+
+  it("keeps the honest Kiro line and has no .kiro folder", () => {
+    const html = read("site/index.html");
+    assert.match(html, /Kiro was not used to build this slice/);
+    assert.match(html, /this is not a filed submission/);
+    assert.equal(existsSync(new URL(".kiro", root)), false);
+  });
+
+  it("states the 0.5 hPa rule in plain words", () => {
+    const html = read("site/index.html");
+    assert.match(html, /0\.5 hPa or more over about three hours/);
+    assert.equal(STEADY_THRESHOLD_HPA, 0.5);
+  });
+});

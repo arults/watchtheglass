@@ -108,6 +108,14 @@ h1 {
   max-width: 36rem;
 }
 
+.rule {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  max-width: 36rem;
+}
+
+.instrument:focus { outline: none; }
 
 form { margin: 0 0 var(--space-4); }
 
@@ -115,6 +123,7 @@ fieldset {
   margin: 0;
   padding: 0;
   border: 0;
+  min-width: 0;
 }
 
 legend {

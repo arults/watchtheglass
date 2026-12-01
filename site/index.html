@@ -26,6 +26,9 @@
         <p class="lead">
           This page reads public mean sea-level pressure for a place, measures the recent change, and shows only whether the glass is falling, rising, or steady.
         </p>
+        <p class="rule">
+          Falling or rising means the pressure moved 0.5 hPa or more over about three hours. A smaller move reads steady.
+        </p>
       </header>
 
       <form id="place-form">
@@ -48,7 +51,7 @@
       </form>
 
       <section class="stage">
-        <figure class="instrument" id="instrument" data-state="idle" data-tendency="">
+        <figure class="instrument" id="instrument" tabindex="-1" data-state="idle" data-tendency="">
           <div class="housing" aria-hidden="true">
             <div class="plate">
               <div class="tube-wrap">
