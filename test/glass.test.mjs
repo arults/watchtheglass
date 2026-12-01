@@ -554,7 +554,7 @@ describe("shipped page guards", () => {
 
   it("states the 0.5 hPa rule in plain words", () => {
     const html = read("site/index.html");
-    assert.match(html, /0\.5 hPa or more over about three hours/);
+    assert.match(html, /0\.5 hPa or more over about three hours reads falling or rising; anything smaller reads steady/);
     assert.equal(STEADY_THRESHOLD_HPA, 0.5);
   });
 });
