@@ -10,7 +10,8 @@ You pick a place. This page reads public mean sea-level pressure and the recent 
 - Pick a built-in place, type a place name, or enter coordinates such as `22.3, 114.2`. The glass updates from the public record in your browser.
 - A large reading of falling, rising, or steady, plus the public pressure in hectopascals and the change over recent hours.
 - A fail-closed path: if the record cannot be read, the glass stays empty and the page tells you so.
-- A short real-use demo video: https://watchtheglass.vercel.app/demo.mp4
+- A shareable link for a place, such as https://watchtheglass.vercel.app/?place=hong-kong
+- A short real-use demo video (13.7 seconds, recorded live against the public Open-Meteo record on 1 December 2026, about 11:17 Asia/Bangkok): https://watchtheglass.vercel.app/demo.mp4
 - The public repository: https://github.com/arults/watchtheglass (MIT, license visible on the repository).
 
 ## What is not live
@@ -46,7 +47,9 @@ Then open http://127.0.0.1:8793/
 
 ## Tests
 
-`npm test` covers tendency math, the rising / falling / steady threshold, and fail-closed behavior: missing values, broken payloads, invalid coordinates, timeouts, and HTTP errors do not invent a number.
+`npm test` covers tendency math, the rising / falling / steady threshold, and fail-closed behavior: missing values, broken payloads, invalid coordinates, timeouts, and HTTP errors do not invent a number. It also checks the shareable place link, that the shipped site library matches `src`, that the place form fits a narrow screen, and that the honest Kiro line stays on the page.
+
+`node scripts/record-demo.cjs` records the demo and screenshots against a running copy of the site. By default it reads the live public record; nothing is replaced.
 
 ## License
 
