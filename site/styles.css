@@ -108,6 +108,7 @@ h1 {
   max-width: 36rem;
 }
 
+
 form { margin: 0 0 var(--space-4); }
 
 fieldset {
@@ -400,6 +401,11 @@ footer {
   color: var(--muted);
   font-size: 0.98rem;
   max-width: 40rem;
+}
+
+footer a {
+  color: var(--brass);
+  text-underline-offset: 3px;
 }
 
 .honest { margin-top: var(--space-3); }

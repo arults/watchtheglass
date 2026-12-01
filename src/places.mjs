@@ -18,3 +18,34 @@ export const PLACES = [
 export function findPlace(id) {
   return PLACES.find((place) => place.id === id) || null;
 }
+
+/** Read the shareable place token from a query string such as ?place=hong-kong. */
+export function placeQueryFromSearch(search) {
+  const raw = String(search || "");
+  const params = new URLSearchParams(raw.startsWith("?") ? raw.slice(1) : raw);
+  const value = (params.get("place") || "").trim();
+  return value || null;
+}
+
+/** A built-in place id or name, or a typed query to look up. */
+export function resolvePlaceQuery(raw, places = PLACES) {
+  const text = String(raw || "").trim();
+  if (!text) return null;
+  const lowered = text.toLowerCase();
+  const preset =
+    places.find((place) => place.id === text) ||
+    places.find((place) => place.name.toLowerCase() === lowered);
+  if (preset) return { kind: "preset", place: preset };
+  return { kind: "typed", text };
+}
+
+/** Set or drop the place parameter, keeping any other query keys. */
+export function searchWithPlace(search, token) {
+  const raw = String(search || "");
+  const params = new URLSearchParams(raw.startsWith("?") ? raw.slice(1) : raw);
+  const value = String(token || "").trim();
+  if (value) params.set("place", value);
+  else params.delete("place");
+  const qs = params.toString();
+  return qs ? `?${qs}` : "";
+}

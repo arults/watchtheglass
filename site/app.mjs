@@ -10,7 +10,7 @@ import {
   readUnreadableRecord,
   tendencyWord,
 } from "./lib/glass.mjs";
-import { PLACES } from "./lib/places.mjs";
+import { PLACES, placeQueryFromSearch, resolvePlaceQuery, searchWithPlace } from "./lib/places.mjs";
 
 const form = document.getElementById("place-form");
 const placesEl = document.getElementById("places");
@@ -28,6 +28,15 @@ const scaleEl = document.getElementById("scale");
 
 let selectedId = null;
 let inFlight = 0;
+
+function syncPlaceInUrl(token) {
+  if (typeof history === "undefined" || typeof history.replaceState !== "function") return;
+  if (typeof location === "undefined") return;
+  const next = searchWithPlace(location.search, token);
+  const currentSearch = location.search || "";
+  if (next === currentSearch) return;
+  history.replaceState(null, "", `${location.pathname}${next}${location.hash || ""}`);
+}
 
 function renderScale() {
   const marks = [1050, 1040, 1030, 1020, 1010, 1000, 990, 980, 970, 960];
@@ -53,6 +62,7 @@ function renderPlaces() {
       selectedId = place.id;
       input.value = "";
       syncPressed();
+      syncPlaceInUrl(place.id);
       void readPlace({ name: place.name, latitude: place.latitude, longitude: place.longitude });
     });
     placesEl.append(button);
@@ -156,9 +166,11 @@ async function readPlace({ name, latitude, longitude }) {
 async function readTypedPlace(raw) {
   const text = raw.trim();
   if (!text) {
+    syncPlaceInUrl(null);
     setFailed(describeFailure("empty_place"));
     return;
   }
+  syncPlaceInUrl(text);
   const coords = parseCoordinatePair(text);
   if (coords.ok) {
     selectedId = null;
@@ -204,6 +216,7 @@ failedButton.addEventListener("click", async () => {
   selectedId = null;
   syncPressed();
   input.value = "";
+  syncPlaceInUrl(null);
   const ticket = ++inFlight;
   setLoading("");
   const reading = await readUnreadableRecord();
@@ -214,3 +227,19 @@ failedButton.addEventListener("click", async () => {
 renderScale();
 renderPlaces();
 setIdle();
+
+const fromUrl = typeof location !== "undefined" ? placeQueryFromSearch(location.search) : null;
+const resolved = fromUrl ? resolvePlaceQuery(fromUrl, PLACES) : null;
+if (resolved && resolved.kind === "preset") {
+  selectedId = resolved.place.id;
+  input.value = "";
+  syncPressed();
+  void readPlace({
+    name: resolved.place.name,
+    latitude: resolved.place.latitude,
+    longitude: resolved.place.longitude,
+  });
+} else if (resolved && resolved.kind === "typed") {
+  input.value = resolved.text;
+  void readTypedPlace(resolved.text);
+}

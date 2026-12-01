@@ -25,7 +25,7 @@ import {
   roundHpa,
   tendencyWord,
 } from "../src/glass.mjs";
-import { PLACES, findPlace } from "../src/places.mjs";
+import { PLACES, findPlace, placeQueryFromSearch, resolvePlaceQuery, searchWithPlace } from "../src/places.mjs";
 
 function hour(offset, pressure, base = "2026-11-30T08:00") {
   const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(base);
@@ -503,3 +503,33 @@ describe("shipped site library", () => {
     }
   });
 });
+
+describe("shareable place query", () => {
+  it("reads a place token from the query string", () => {
+    assert.equal(placeQueryFromSearch("?place=hong-kong"), "hong-kong");
+    assert.equal(placeQueryFromSearch("place=London"), "London");
+    assert.equal(placeQueryFromSearch(""), null);
+    assert.equal(placeQueryFromSearch("?other=1"), null);
+  });
+
+  it("resolves a built-in id or name, otherwise keeps the typed text", () => {
+    const byId = resolvePlaceQuery("hong-kong");
+    assert.equal(byId.kind, "preset");
+    assert.equal(byId.place.name, "Hong Kong");
+    const byName = resolvePlaceQuery("Tokyo");
+    assert.equal(byName.kind, "preset");
+    assert.equal(byName.place.id, "tokyo");
+    const typed = resolvePlaceQuery("22.3, 114.2");
+    assert.equal(typed.kind, "typed");
+    assert.equal(typed.text, "22.3, 114.2");
+    assert.equal(resolvePlaceQuery("  "), null);
+  });
+
+  it("sets or drops the place parameter and keeps other keys", () => {
+    assert.equal(searchWithPlace("", "hong-kong"), "?place=hong-kong");
+    assert.equal(searchWithPlace("?ref=demo", "london"), "?ref=demo&place=london");
+    assert.equal(searchWithPlace("?place=hong-kong", ""), "");
+    assert.equal(searchWithPlace("?ref=demo&place=hong-kong", null), "?ref=demo");
+  });
+});
+
